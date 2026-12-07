@@ -1,10 +1,11 @@
 package com.zc.search;
 
+import com.zc.search.config.clientConfig;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 
-// 复用 item-service 模块的 IItemService：需要扫描其 service 包，并注册它的 Mapper
 @MapperScan("com.zc.item.mapper")
 @SpringBootApplication(scanBasePackages = {"com.zc.search", "com.zc.item.service"})
 public class searchApplication {

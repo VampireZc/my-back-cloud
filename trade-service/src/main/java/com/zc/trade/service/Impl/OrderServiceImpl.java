@@ -143,6 +143,8 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, Order> implements
             item.setStock(item.getStock() + collect.get(item.getId()));
             itemService.updateItem(item);
         }
+
+
         // 删除这个订单
         removeById(orderId);
         detailService.remove(

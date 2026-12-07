@@ -30,6 +30,7 @@ public class listenerMq {
         Object itemIdsObj = message.get("itemIds");
         Long userId = ((Number) userIdObj).longValue();
 
+        // 转换 itemIds
         List<Long> itemIds = ((Collection<?>) itemIdsObj).stream()
                 .map(id -> ((Number) id).longValue())
                 .collect(Collectors.toList());
