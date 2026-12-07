@@ -1,0 +1,27 @@
+services:
+  oap:
+    image: apache/skywalking-oap-server:9.7.0
+    container_name: sw-oap
+    ports:
+      - "11800:11800"   # gRPC：agent 上报数据的端口
+      - "12800:12800"   # HTTP：UI/REST 查询端口
+    environment:
+      SW_STORAGE: h2
+      SW_HEALTH_CHECKER: default
+    healthcheck:
+      test: [ "CMD-SHELL", "/skywalking/bin/swctl health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  ui:
+    image: apache/skywalking-ui:9.7.0
+    container_name: sw-ui
+    depends_on:
+      oap:
+        condition: service_healthy
+    ports:
+      - "8077:8080"
+    environment:
+      SW_OAP_ADDRESS: http://oap:12800
